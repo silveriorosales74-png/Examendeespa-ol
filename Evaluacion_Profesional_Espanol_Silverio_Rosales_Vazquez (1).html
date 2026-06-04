@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación Profesional de Lenguajes y Medios</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6f9;margin:0}
+.header{background:#1f4e79;color:white;padding:25px;text-align:center}
+.container{max-width:950px;margin:20px auto;background:white;padding:25px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.asesor{background:#fff8e6;border-left:5px solid #d4a017;padding:12px;margin-bottom:18px;font-size:18px}
+.info{background:#eef5ff;padding:15px;border-left:5px solid #1f4e79;margin-bottom:20px}
+.question{margin-bottom:18px;padding:15px;border:1px solid #d9d9d9;border-radius:8px}
+.question p{font-weight:bold}
+button{background:#1f4e79;color:white;border:none;padding:12px 20px;border-radius:6px;cursor:pointer}
+button:disabled{background:gray}
+#resultado{margin-top:25px;padding:18px;border-radius:8px;font-size:20px;font-weight:bold;display:none}
+.footer{text-align:center;color:#666;margin-top:25px}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>Evaluación Integral</h1>
+<h2>La Radio, el Cartel, el Cuento, la Historieta y la Canción</h2>
+</div>
+
+<div class="container">
+
+<div class="asesor">
+<b>Asignatura:</b> Español<br>
+<b>Asesor:</b> Silverio Rosales Vázquez
+</div>
+
+<div class="info">
+<b>Instrucciones:</b>
+<ul>
+<li>Lee cuidadosamente cada pregunta.</li>
+<li>Selecciona únicamente una respuesta por reactivo.</li>
+<li>Dispones de un solo intento.</li>
+<li>Al finalizar, presiona el botón <b>Arrojar resultados</b>.</li>
+</ul>
+</div>
+
+<form id="quiz"></form>
+
+<div style="text-align:center">
+<button type="button" id="btnResultado" onclick="calificar()">Arrojar resultados</button>
+</div>
+
+<div id="resultado"></div>
+
+<div class="footer">Evaluación elaborada con fines educativos.</div>
+</div>
+
+<script>
+const preguntas=[
+["¿Cuál es la principal función de la radio?",["Mostrar imágenes","Informar y entretener mediante sonidos","Imprimir textos","Diseñar carteles"],1],
+["¿Qué elemento es indispensable en la radio?",["Fotografías","Viñetas","Voz y sonido","Mapas"],2],
+["¿Cuál es el propósito principal de un cartel?",["Narrar cuentos","Informar o promocionar visualmente","Transmitir música","Realizar entrevistas"],1],
+["¿Qué característica distingue a un cartel efectivo?",["Mensajes breves e imágenes llamativas","Muchos capítulos","Textos extensos","Solo números"],0],
+["¿Qué es un cuento?",["Una narración breve","Un programa radial","Un anuncio","Una noticia"],0],
+["¿Cuáles son las partes básicas de un cuento?",["Portada y capítulos","Inicio, desarrollo y desenlace","Coro y estrofas","Título y precio"],1],
+["¿Qué es una historieta?",["Historia contada mediante dibujos y textos","Canción popular","Cartel informativo","Programa de radio"],0],
+["¿Cómo se llaman los cuadros de una historieta?",["Capítulos","Estrofas","Viñetas","Párrafos"],2],
+["¿Qué elementos conforman una canción?",["Imágenes y dibujos","Letra y música","Noticias y entrevistas","Viñetas"],1],
+["¿Qué parte de una canción suele repetirse?",["Portada","Introducción","Viñeta","Coro"],3]
+];
+
+const quiz=document.getElementById("quiz");
+
+preguntas.forEach((p,i)=>{
+let d=document.createElement("div");
+d.className="question";
+let letras=["A","B","C","D"];
+let h=`<p>${i+1}. ${p[0]}</p>`;
+p[1].forEach((o,j)=>{
+h+=`<label><input type="radio" name="q${i}" value="${j}"> ${letras[j]}) ${o}</label><br>`;
+});
+d.innerHTML=h;
+quiz.appendChild(d);
+});
+
+let enviado=false;
+
+function calificar(){
+if(enviado) return;
+let score=0;
+
+preguntas.forEach((p,i)=>{
+let r=document.querySelector(`input[name="q${i}"]:checked`);
+if(r && Number(r.value)===p[2]) score++;
+});
+
+let nivel="";
+if(score>=9) nivel="Excelente";
+else if(score>=7) nivel="Satisfactorio";
+else if(score>=5) nivel="En proceso";
+else nivel="Requiere apoyo";
+
+let porcentaje=Math.round(score*10);
+
+let res=document.getElementById("resultado");
+res.style.display="block";
+res.style.background="#eef8ee";
+res.innerHTML=`Calificación: ${score}/10<br>Porcentaje de logro: ${porcentaje}%<br>Nivel de desempeño: ${nivel}`;
+
+document.querySelectorAll("input").forEach(x=>x.disabled=true);
+document.getElementById("btnResultado").disabled=true;
+document.getElementById("btnResultado").innerText="Intento finalizado";
+enviado=true;
+}
+</script>
+
+</body>
+</html>
